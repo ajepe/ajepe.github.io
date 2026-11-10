@@ -1,6 +1,6 @@
 # Site settings
-title: "Babatope Ajepe — Odoo Database Migration Specialist"
-description: "Odoo database migration: version upgrades, custom module porting, data migration and PostgreSQL tuning. Rehearsed, zero-downtime cutovers for Odoo systems from 13 to 18 — Community and Enterprise."
+title: "Babatope Ajepe — Odoo Engineering Notes"
+description: "Practical Odoo engineering notes from Babatope Ajepe: database migrations, custom APIs, PostgreSQL performance and OWL. Field-tested guides, plus hands-on migration consulting for Odoo 13 through 18."
 url: "https://babatopeajepe.com"
 baseurl: ""
 lang: en
@@ -50,9 +50,11 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   - README.md
+  - POSTING.md
+  - QUICK_START.md
+  - bin/
   - Dockerfile
   - docker-compose.yml
-  - QUICK_START.md
 
 # SEO
 twitter:

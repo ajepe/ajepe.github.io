@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# Create a new field note from a tiny template.
+#
+# Usage:
+#   ./bin/new-post "Upgrading Odoo 17 to 18" "Migration"
+#   ./bin/new-post --draft "Half-finished idea" "API"
+#
+# The file name is generated from the title. The date is set automatically.
+# Topic (second argument) becomes the learning-library filter for the post.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DRAFT=0
+POSITIONAL=()
+
+usage() {
+  cat <<'USAGE'
+Create a new field note.
+
+Usage:
+  ./bin/new-post "Title" "Topic"
+  ./bin/new-post --draft "Title" "Topic"
+
+Options:
+  -d, --draft   Create the file in _drafts/ instead of _posts/
+  -h, --help    Show this help
+USAGE
+}
+
+for arg in "$@"; do
+  case "$arg" in
+    --draft|-d) DRAFT=1 ;;
+    --help|-h) usage; exit 0 ;;
+    *) POSITIONAL+=("$arg") ;;
+  esac
+done
+
+TITLE="${POSITIONAL[0]:-}"
+CATEGORY="${POSITIONAL[1]:-}"
+
+if [ -z "$TITLE" ]; then
+  read -r -p "Post title: " TITLE
+fi
+
+if [ -z "$CATEGORY" ]; then
+  read -r -p "Topic (e.g. Migration, API, PostgreSQL, OWL) [Migration]: " CATEGORY
+  CATEGORY="${CATEGORY:-Migration}"
+fi
+
+if [ -z "$TITLE" ]; then
+  echo "A title is required." >&2
+  exit 1
+fi
+
+SLUG="$(printf '%s' "$TITLE" \
+  | tr '[:upper:]' '[:lower:]' \
+  | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')"
+
+if [ -z "$SLUG" ]; then
+  echo "Could not build a file name from that title." >&2
+  exit 1
+fi
+
+DATE="$(date +%Y-%m-%d)"
+
+if [ "$DRAFT" -eq 1 ]; then
+  DIR="$ROOT/_drafts"
+  FILE="$DIR/${SLUG}.md"
+else
+  DIR="$ROOT/_posts"
+  FILE="$DIR/${DATE}-${SLUG}.md"
+fi
+
+mkdir -p "$DIR"
+
+if [ -e "$FILE" ]; then
+  echo "Already exists: $FILE" >&2
+  exit 1
+fi
+
+ESCAPED_TITLE="${TITLE//\"/\\\"}"
+
+cat > "$FILE" <<EOF
+---
+layout: post
+title: "$ESCAPED_TITLE"
+date: $(date "+%Y-%m-%d %H:%M:%S %z")
+categories: [Odoo Dev, $CATEGORY]
+tags: [odoo]
+---
+
+Write the opening paragraph here. It becomes the card preview and the search
+snippet automatically, so make it count.
+
+## The short version
+
+Start with the answer, then explain it.
+
+## What you need
+
+- Odoo version:
+- Database:
+- Anything else:
+
+## Step by step
+
+\`\`\`python
+# Code goes here
+\`\`\`
+
+## What I'd do differently
+
+The honest part. What broke, what surprised you, what you'd change next time.
+EOF
+
+echo "Created $FILE"
+echo "Next: edit the file, then run docker compose up (or bundle exec jekyll serve)."

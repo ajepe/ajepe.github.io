@@ -2,6 +2,15 @@
 
 Three ways to run the site locally. Pick whichever matches your machine.
 
+## Write a post first
+
+```bash
+./bin/new-post "Upgrading Odoo 17 to 18" "Migration"
+```
+
+That creates `_posts/YYYY-MM-DD-upgrading-odoo-17-to-18.md`. See
+[POSTING.md](POSTING.md) for drafts, images and the house style.
+
 ## 1. Ruby + Bundler
 
 Jekyll needs Ruby with its development headers, because some gems compile native extensions. On Ubuntu/Debian:

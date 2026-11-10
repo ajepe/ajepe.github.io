@@ -2,35 +2,116 @@
 layout: default
 ---
 
-<section class="blog">
-  <header class="blog-header">
-    <div class="container">
-      <p class="eyebrow">Writing</p>
-      <h1 class="page-title">Notes from the field.</h1>
-      <p class="page-subtitle">Migrations, upgrades and the internals behind them — written from client projects, not from the docs.</p>
-    </div>
-  </header>
+{% assign featured = site.posts.first %}
+{% if featured %}
+{% assign featured_category = featured.categories[1] | default: featured.categories[0] %}
+{% assign featured_words = featured.content | strip_html | number_of_words %}
+{% assign featured_minutes = featured_words | plus: 199 | divided_by: 200 %}
+{% if featured.reading_time %}{% assign featured_minutes = featured.reading_time %}{% endif %}
+{% if featured_minutes < 1 %}{% assign featured_minutes = 1 %}{% endif %}
+{% capture featured_search %}{{ featured.title }} {{ featured.categories | join: " " }} {{ featured.tags | join: " " }} {{ featured.excerpt | strip_html }}{% endcapture %}
+{% endif %}
 
-  <div class="container blog-list-wrap">
-    <div class="journal-list">
-      {% for post in site.posts %}
-      {% assign category = post.categories[1] | default: post.categories[0] %}
-      <a class="journal-row" href="{{ post.url | relative_url }}">
-        <div class="journal-meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-          {% if category %}
-          <span class="journal-cat">{{ category }}</span>
-          {% endif %}
-        </div>
-        <div class="journal-body">
-          <h2 class="journal-title">{{ post.title }}</h2>
-          <p>{{ post.excerpt | strip_html | truncatewords: 32 }}</p>
-        </div>
-        <span class="journal-arrow" aria-hidden="true">→</span>
-      </a>
-      {% endfor %}
-    </div>
+{% assign primary_topics = "" | split: "" %}
+{% for post in site.posts %}
+  {% assign primary_topic = post.categories[1] | default: post.categories[0] %}
+  {% if primary_topic %}
+    {% unless primary_topics contains primary_topic %}
+      {% assign primary_topics = primary_topics | push: primary_topic %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+{% assign primary_topics = primary_topics | sort %}
 
-    <p class="blog-rss">Subscribe via <a href="{{ "/feed.xml" | relative_url }}">RSS</a></p>
+<section class="library-hero">
+  <div class="container">
+    <p class="eyebrow">Learning library</p>
+    <h1 class="page-title">Field notes for people who <span class="marker">build with Odoo.</span></h1>
+    <p class="page-subtitle">
+      Practical guides on migrations, custom APIs, PostgreSQL and OWL — written from
+      client projects, not conference slides. Read a note, ship a fix, understand why it works.
+    </p>
+    <ul class="library-stats">
+      <li>{{ site.posts | size }} field notes</li>
+      <li>{{ primary_topics | size }} tracks</li>
+      <li>Free · no sign-up</li>
+    </ul>
   </div>
 </section>
+
+<div class="container library-body">
+  <div class="library-start">
+    <span class="library-start-icon" aria-hidden="true">✦</span>
+    <p class="library-start-copy"><strong>New here?</strong> Start with the reading path — {{ site.posts | size }} notes from migration to OWL.</p>
+    <a class="text-link" href="{{ "/#start-here" | relative_url }}">Start here <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+
+  <div class="library-toolbar">
+    <div class="search-field">
+      <label for="postSearch" class="sr-only">Search field notes</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input type="search" id="postSearch" placeholder="Search notes — try “OWL”" autocomplete="off">
+    </div>
+
+    <div class="filter-chips" id="topicFilters" role="group" aria-label="Filter field notes by topic">
+      <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All <span>{{ site.posts | size }}</span></button>
+      {% for topic in primary_topics %}
+        {% assign topic_posts = site.posts | where_exp: "p", "p.categories contains topic" %}
+        <button class="filter-chip" type="button" data-filter="{{ topic | downcase | escape }}" aria-pressed="false">{{ topic }} <span>{{ topic_posts.size }}</span></button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="library-meta">
+    <span id="resultCount" aria-live="polite">{{ site.posts | size | minus: 1 }} more notes in the library</span>
+    <span>Newest first</span>
+  </div>
+
+  {% if featured %}
+  <div class="featured-wrap" data-featured data-categories="{{ featured.categories | join: '|' | downcase | escape }}" data-search="{{ featured_search | downcase | escape }}">
+    <a class="featured-card" href="{{ featured.url | relative_url }}">
+      <div class="featured-copy">
+        <span class="featured-label">Latest field note</span>
+        <h2>{{ featured.title }}</h2>
+        <p>{{ featured.excerpt | strip_html | truncatewords: 38 }}</p>
+        <div class="featured-meta">
+          <span>{{ featured_category | default: "Notes" }}</span>
+          <span>{{ featured.date | date: "%b %-d, %Y" }}</span>
+          <span>{{ featured_minutes }} min read</span>
+        </div>
+        <span class="btn btn-light">Read the note <span class="btn-arrow" aria-hidden="true">→</span></span>
+      </div>
+      <div class="featured-art" aria-hidden="true">
+        <div class="featured-art-card">
+          <span class="mono-label">Field note</span>
+          <strong>{{ featured_minutes }}</strong>
+          <span>minute read</span>
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endif %}
+
+  <div class="library-grid" id="postGrid">
+    {% for post in site.posts offset:1 %}
+      {% include post-card.html post=post %}
+    {% endfor %}
+  </div>
+
+  <div class="library-empty" id="noResults" hidden>
+    <strong>No notes found.</strong>
+    <p>Try a different topic, or clear the search.</p>
+  </div>
+
+  <div class="library-note">
+    <p><strong>No newsletter, no noise.</strong> New notes land in the RSS feed.</p>
+    <div class="library-note-links">
+      <a href="{{ "/feed.xml" | relative_url }}">Subscribe via RSS</a>
+      <a href="{{ "/#topics" | relative_url }}">Browse topics</a>
+    </div>
+  </div>
+</div>

@@ -1,6 +1,6 @@
 ---
 layout: blog
-title: Blog
+title: Learn Odoo
 permalink: /blog/
-description: Notes from real Odoo migrations and upgrades — custom module porting, PostgreSQL performance and Odoo internals, written from client projects.
+description: Practical Odoo field notes — database migrations, custom REST APIs, PostgreSQL performance and OWL. Free, hands-on guides written from real client projects.
 ---

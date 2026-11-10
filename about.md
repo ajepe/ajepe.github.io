@@ -3,8 +3,8 @@ layout: simple-page
 title: About
 eyebrow: About
 permalink: /about/
-subtitle: Odoo database migration specialist
-description: Babatope Ajepe — Odoo database migration specialist. Version upgrades, custom module porting, data migration and PostgreSQL performance for Odoo systems.
+subtitle: Odoo engineer, migration specialist, and note-taker
+description: Babatope Ajepe — Odoo engineer and migration specialist. Field notes on upgrades, custom APIs, PostgreSQL and OWL, plus hands-on database migration work.
 ---
 
 ## The short version
@@ -12,6 +12,8 @@ description: Babatope Ajepe — Odoo database migration specialist. Version upgr
 I'm a Python developer who specialises in Odoo, and for the last few years most of my work has been the same problem: moving databases between Odoo versions without losing data, breaking custom code, or stopping the business.
 
 That's what this site is about now. Not because migrations are all I do — but because they're the part companies can't afford to get wrong, and the part that gets put off for years.
+
+The notes on this site are the other half of the work: the commands, gotchas and patterns I'd otherwise repeat on every project. Writing them down keeps me honest — and hopefully saves someone else a bad weekend.
 
 ## What a migration means here
 

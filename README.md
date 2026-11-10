@@ -1,81 +1,110 @@
-# Babatope Ajepe — Odoo Database Migration Specialist
+# Babatope Ajepe — Odoo Engineering Notes
 
-A light, professional Jekyll site positioning Babatope Ajepe as an Odoo database migration specialist: a service landing page for migration work (version upgrades, custom module porting, data migration, PostgreSQL performance) plus a technical Odoo blog. Live at [babatopeajepe.com](https://babatopeajepe.com).
+A learning-led Jekyll site about building and running Odoo: field notes on database migration, custom APIs, PostgreSQL and OWL, plus a consultancy practice for teams that need the work done. Live at [babatopeajepe.com](https://babatopeajepe.com).
 
-## 🎯 Overview
+## Overview
 
-- **Landing**: editorial migration-focused landing page with a "migration record" hero, industry strip, migration risks, proof stats, five services, a six-step process, the featured 14 → 16 case study, FAQ (with FAQPage JSON-LD) and a closing CTA
-- **Blog**: editorial index + long-form article layout with warm dark code blocks and reading time
+- **Home**: a colourful learning-first landing page with a reading path, four topic trails, recent notes, migration services, FAQ and an RSS call to action
+- **Learn** (`/blog/`): a searchable library with topic filters, a featured note and a card grid
+- **Articles**: a long-form reading layout with a generated table of contents, reading progress, copy-code buttons, author card, previous/next navigation and related notes
 - **Pages**: About, Projects (case studies), Contact, 404
-- **SEO**: Open Graph/Twitter cards + generated OG image, JSON-LD Person + Service + BlogPosting + FAQPage, sitemap, RSS, robots
+- **Posting**: one command creates a post; reading time, excerpts, filters, related notes, RSS and sitemap update automatically
+- **SEO**: Open Graph/Twitter cards, JSON-LD (Person, WebSite, Service, BlogPosting, FAQPage), sitemap, RSS and robots
 
-## ✨ Features
+## Design
 
-### Design
-- **Warm editorial palette**: ivory paper `#f6f2e9`, ink `#1b1611`, Odoo plum `#6d485e`, quiet sage `#5b6a52`
-- **Typography-first**: Instrument Serif for display, Geist for body, JetBrains Mono for labels and code
-- **Composition over cards**: hairline rules, numbered rows, generous whitespace, a paper "migration record" hero visual with a verified stamp
-- **Dark bookends**: ink process section + plum CTA band + ink footer
-- **Responsive + accessible**: full-screen mobile menu under 900px, `prefers-reduced-motion`, focus-visible rings, skip link, no content hidden behind JavaScript
+- **Palette**: warm paper `#fbf7ef`, deep ink `#17132b`, violet `#5643d6`, coral `#e85a3d`, teal `#0e8f80` and highlighter yellow `#ffe27a`
+- **Dark mode**: every colour is a CSS custom property; the toggle remembers the choice in `localStorage` and respects the system preference by default
+- **Typography**: Fraunces for display, DM Sans for body, JetBrains Mono for labels and code
+- **Shape**: soft cards, pill tags, gradient accents and numbered learning paths rather than the old hairline editorial grid
+- **Accessibility**: skip link, focus-visible rings, semantic landmarks, reduced-motion support, accessible theme toggle and mobile menu
 
-### Technical
-- **Jekyll 4.2** (per `Gemfile`), GitHub Pages compatible
-- **SCSS modules**: `_variables` (tokens), `_base`, `_layout` (header/footer), `_components` (landing + UI), `_syntax` (warm dark Rouge theme)
-- **Vanilla JS** (`assets/js/main.js`): mobile nav, header shadow on scroll, smooth anchors, reading time, copy-email button
-- **Fonts**: Instrument Serif + Geist + JetBrains Mono via Google Fonts
-
-## 🛠️ Stack
+## Stack
 
 - Jekyll `~> 4.2.0` + `jekyll-feed`, `jekyll-sitemap`, `jekyll-seo-tag`
-- SCSS, HTML5, vanilla ES6+
+- SCSS modules, HTML5, vanilla ES6+
 - Hosting: GitHub Pages, custom domain via `CNAME` (`babatopeajepe.com`)
 
-## 📁 Structure
+## Structure
 
 ```
-├── _config.yml            # site, author, collections (projects declared, unused), SEO
+├── _config.yml            # site metadata, author, collections, defaults
+├── _includes/
+│   └── post-card.html     # one card used on home + library + related notes
 ├── _layouts/
-│   ├── default.html       # header, footer, meta, fonts, JSON-LD
-│   ├── simple-page.html   # About / Contact / Projects (page hero + prose + aside)
+│   ├── default.html       # head, theme boot, header, footer, JSON-LD
+│   ├── blog.html          # searchable learning library
+│   ├── post.html          # article, TOC, progress, related, pagination
+│   ├── simple-page.html   # About / Contact / Projects shell + aside
 │   ├── page.html          # generic page shell
-│   ├── post.html          # article layout with meta, prose, author footer
-│   ├── blog.html          # blog index (editorial list)
-│   └── project.html       # reserved for future project collection items
+│   └── project.html       # case-study layout
 ├── _sass/
-│   ├── _variables.scss    # design tokens (colors, type, spacing)
-│   ├── _base.scss         # base styles, typography, code
-│   ├── _layout.scss       # header, mobile menu, footer, containers
-│   ├── _components.scss   # hero, dossier, services, process, case study, FAQ, CTA
-│   └── _syntax.scss       # warm dark Rouge highlighting
-├── _posts/                # 5 technical posts (YYYY-MM-DD-title.md)
+│   ├── _variables.scss    # CSS custom properties + type/spacing tokens
+│   ├── _base.scss         # reset, typography, buttons, shared primitives
+│   ├── _layout.scss       # header, navigation, footer
+│   ├── _components.scss   # hero, learning path, cards, library, article, prose
+│   └── _syntax.scss       # deep-ink Rouge theme
+├── _posts/                # published notes (YYYY-MM-DD-title.md)
+├── _drafts/               # unpublished drafts
+├── bin/new-post           # one-command post generator
 ├── assets/
-│   ├── css/main.scss      # SCSS entry point
-│   ├── js/main.js         # progressive enhancement only
-│   └── images/            # og-image.png, favicon.svg
-├── index.md               # migration landing page
+│   ├── css/main.scss
+│   ├── js/main.js         # nav, theme, search/filter, TOC, progress, copy
+│   └── images/
+├── POSTING.md             # authoring guide
+├── QUICK_START.md         # local setup
+├── index.md               # learning-first home
 ├── about.md / blog.md / projects.md / contact.md / 404.md
 ├── feed.xml / sitemap.xml / robots.txt / CNAME
-├── Gemfile / Dockerfile / docker-compose.yml
-└── QUICK_START.md
+└── Gemfile / Dockerfile / docker-compose.yml
 ```
 
-> Note: `_config.yml` declares a `projects` collection, but there is no `_projects/` folder — `projects.md` is a static page of case studies.
+## Write a post
 
-## 🎨 Design tokens (`_sass/_variables.scss`)
+```bash
+./bin/new-post "Upgrading Odoo 17 to 18" "Migration"
+# edit _posts/YYYY-MM-DD-upgrading-odoo-17-to-18.md
+docker compose up
+# → http://localhost:4000
+```
 
-| Token | Value |
-|---|---|
-| `paper / paper-2 / paper-3` | `#f6f2e9` / `#fbf8f2` / `#efe9dc` |
-| `ink / ink-2` | `#1b1611` / `#231d17` |
-| `text / muted` | `#2c2620` / `#6b6257` |
-| `plum / plum-deep` | `#6d485e` / `#4d3243` |
-| `sage / sage-soft` | `#5b6a52` / `#e6eadf` |
-| `line / line-strong` | `#ddd4c5` / `#c9beac` |
-| `font-display` | Instrument Serif |
-| `font-sans` | Geist |
-| `font-mono` | JetBrains Mono |
+The second argument is the topic. It becomes a filter in the library; existing
+topics are `Migration`, `API`, `PostgreSQL` and `OWL`. The newest post is featured
+automatically. See [POSTING.md](POSTING.md) for drafts, images and house style.
 
-## 🚀 Run locally
+Front matter is intentionally small:
+
+```yaml
+---
+layout: post
+title: "Upgrading Odoo 17 to 18"
+date: 2026-11-10 09:00:00 +0000
+categories: [Odoo Dev, Migration]
+tags: [odoo, migration, upgrade]
+description: "One or two sentences for search results and social cards."
+---
+```
+
+Reading time and excerpts are computed from the post body. Don't add
+`reading_time` or `excerpt` unless you need to override them.
+
+## Design tokens
+
+| Token | Light | Dark |
+|---|---|---|
+| `--bg` | `#fbf7ef` | `#12101e` |
+| `--surface` | `#fffdf9` | `#1b182c` |
+| `--ink` | `#17132b` | `#f8f4ec` |
+| `--text` | `#3f3954` | `#d8d2e6` |
+| `--primary` | `#5643d6` | `#ab9bff` |
+| `--coral` | `#e85a3d` | `#ff8a6d` |
+| `--teal` | `#0e8f80` | `#5eead4` |
+| `--highlight` | `#ffe27a` | `#6b4b00` |
+| Display font | Fraunces | |
+| Body font | DM Sans | |
+| Mono font | JetBrains Mono | |
+
+## Run locally
 
 ```bash
 bundle install
@@ -96,57 +125,41 @@ Build only:
 bundle exec jekyll build   # output in _site/
 ```
 
-## 🌍 Deploy
+## Deploy
 
-Push to `main` — GitHub Pages builds automatically. Custom domain is pinned via `CNAME` (`babatopeajepe.com`); keep the DNS CNAME `www → <user>.github.io`.
+Push to `main` — GitHub Pages builds automatically. The custom domain is pinned via
+`CNAME` (`babatopeajepe.com`); keep the DNS CNAME `www → <user>.github.io`.
 
-## 📝 Content
+## Customise
 
-New post: `_posts/YYYY-MM-DD-title.md`
+- Colours and dark mode: `_sass/_variables.scss` (`:root` and `[data-theme="dark"]`)
+- Type, buttons, shared primitives: `_sass/_base.scss`
+- Header, nav and footer: `_layouts/default.html` + `_sass/_layout.scss`
+- Homepage sections: `index.md`
+- Library and article layouts: `_layouts/blog.html` / `_layouts/post.html`
+- Search, filters, TOC, reading progress, theme toggle: `assets/js/main.js`
+- OG image: replace `assets/images/og-image.png` (1200×630) if branding changes
+- Favicon: `assets/images/favicon.svg`
 
-```yaml
----
-layout: post
-title: "Your Post Title"
-date: 2026-01-15 10:00:00 +0000
-categories: [Odoo Dev]
-tags: [odoo, migration]
-reading_time: 9
-excerpt: "One-line preview"
----
-```
+## Notes and gotchas
 
-- Code fences need a language for highlighting (```python).
-- Post URLs use Jekyll's default date permalink — **don't change the permalink scheme** unless you're ready to break existing links.
-- `index.md` sections are raw HTML (kramdown doesn't parse markdown inside block HTML) — edit the markup directly.
-- `projects.md` is static — edit sections directly; no collection loop.
+- `index.md` sections are raw HTML (kramdown does not parse Markdown inside block HTML) — edit the markup directly.
+- Post URLs use Jekyll's default date permalink. Don't change the permalink scheme unless you're ready to break existing links.
+- Topic filters are generated from each post's second category (the learning track); the first category (`Odoo Dev`) is intentionally hidden.
+- `projects.md` is a static page of case studies, not a collection loop.
+- The reading table of contents is built by JavaScript from `h2`/`h3`; if JS is off, the article still reads fine.
 
-## 🔧 Customize
-
-- Colors/fonts: `_sass/_variables.scss`
-- Header/nav items and CTA: `_layouts/default.html` (`.nav-menu`, `.nav-cta`)
-- Landing sections: `index.md` (`.hero`, `.industries`, `.split`, `.proof`, `.services`, `.process`, `.work`, `.faq-layout`, `.journal`, `.cta-band`)
-- Footer: `_layouts/default.html` (`.footer-top`, `.footer-cols`)
-- OG image: regenerate `assets/images/og-image.png` (1200×630) if branding changes
-
-## 📊 SEO & performance
-
-- JSON-LD: Person + Service + FAQPage (home), BlogPosting (posts)
-- OG/Twitter images (`/assets/images/og-image.png`), SVG favicon
-- `sitemap.xml`, `robots.txt`, `feed.xml`
-- No JS framework, progressive enhancement only; CSS/JS minified by Pages in production
-
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ```bash
-bundle exec jekyll doctor        # config/front-matter issues
-bundle exec jekyll build --verbose  # SCSS/asset errors
-bundle exec jekyll clean         # stale cache
-lsof -ti:4000 | xargs kill -9    # stuck server
+bundle exec jekyll doctor              # config/front-matter issues
+bundle exec jekyll build --verbose     # SCSS/asset errors
+bundle exec jekyll clean               # stale cache
+lsof -ti:4000 | xargs kill -9          # stuck server
 ```
 
-No Ruby locally? Use `docker compose up` (see `QUICK_START.md`).
+No Ruby locally? Use `docker compose up` (see [QUICK_START.md](QUICK_START.md)).
 
-## 📄 License
+## License
 
 MIT — feel free to fork the theme; attribution appreciated.

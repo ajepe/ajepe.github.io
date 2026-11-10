@@ -1,3 +1,8 @@
+---
+layout: null
+sitemap: false
+permalink: /robots.txt
+---
 User-agent: *
 Allow: /
 
@@ -21,6 +26,8 @@ Disallow: /_layouts/
 Disallow: /_includes/
 Disallow: /_sass/
 Disallow: /_site/
+Disallow: /POSTING.md
+Disallow: /bin/
 
 # Source files are not part of the built site; assets stay crawlable
 # so search engines can render pages correctly.

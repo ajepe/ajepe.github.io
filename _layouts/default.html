@@ -1,50 +1,84 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en" }}">
 <head>
+  {% assign meta_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} · {{ site.author }}{% endif %}</title>
-  <meta name="description" content="{{ page.description | default: site.description }}">
+  <title>{% if page.url == "/" %}{{ site.title | escape }}{% else %}{{ page.title | escape }} · {{ site.author | escape }}{% endif %}</title>
+  <meta name="description" content="{{ meta_description | escape }}">
   <meta name="author" content="{{ site.author }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+  <!-- Theme: set before paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12101e" media="(prefers-color-scheme: dark)">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:title" content="{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }}{% endif %}">
-  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:title" content="{% if page.url == "/" %}{{ site.title | escape }}{% else %}{{ page.title | escape }}{% endif %}">
+  <meta property="og:description" content="{{ meta_description | escape }}">
   <meta property="og:image" content="{{ "/assets/images/og-image.png" | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Babatope Ajepe — Odoo field notes">
   <meta property="og:site_name" content="{{ site.author }}">
   {% if page.date %}
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
   {% endif %}
+  {% for tag in page.tags %}
+  <meta property="article:tag" content="{{ tag }}">
+  {% endfor %}
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="{{ page.url | absolute_url }}">
-  <meta property="twitter:title" content="{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }}{% endif %}">
-  <meta property="twitter:description" content="{{ page.description | default: site.description }}">
+  <meta property="twitter:title" content="{% if page.url == "/" %}{{ site.title | escape }}{% else %}{{ page.title | escape }}{% endif %}">
+  <meta property="twitter:description" content="{{ meta_description | escape }}">
   <meta property="twitter:image" content="{{ "/assets/images/og-image.png" | absolute_url }}">
   <meta name="twitter:site" content="@{{ site.twitter.username }}">
   <meta name="twitter:creator" content="@{{ site.twitter.username }}">
 
-  <!-- Structured Data: Person + Service -->
+  <!-- Structured Data: Person + Service + WebSite -->
   {% if page.url == "/" %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "{{ site.author }}",
-    "jobTitle": "Odoo Database Migration Specialist",
-    "url": "{{ site.url }}",
+    "name": {{ site.author | jsonify }},
+    "jobTitle": "Odoo Engineer & Database Migration Specialist",
+    "url": {{ site.url | jsonify }},
     "sameAs": [
-      "{{ site.linkedin }}",
-      "{{ site.github }}",
-      "{{ site.upwork }}"
+      {{ site.linkedin | jsonify }},
+      {{ site.github | jsonify }},
+      {{ site.upwork | jsonify }}
     ],
-    "email": "mailto:{{ site.email }}",
-    "description": "{{ site.description }}",
-    "knowsAbout": ["Odoo", "Odoo database migration", "PostgreSQL", "Python", "ERP systems"]
+    "email": {{ site.email | prepend: "mailto:" | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "knowsAbout": ["Odoo", "Odoo database migration", "PostgreSQL", "Python", "OWL", "REST APIs", "ERP systems"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Odoo Engineering Notes",
+    "url": {{ site.url | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "author": {
+      "@type": "Person",
+      "name": {{ site.author | jsonify }}
+    }
   }
   </script>
   <script type="application/ld+json">
@@ -56,11 +90,11 @@
     "description": "Version upgrades, custom module porting, data migration and verification for Odoo databases — Odoo 13 to 18, Community and Enterprise.",
     "provider": {
       "@type": "Person",
-      "name": "{{ site.author }}",
-      "url": "{{ site.url }}"
+      "name": {{ site.author | jsonify }},
+      "url": {{ site.url | jsonify }}
     },
     "areaServed": "Worldwide",
-    "url": "{{ site.url }}"
+    "url": {{ site.url | jsonify }}
   }
   </script>
   {% endif %}
@@ -71,18 +105,19 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "{{ page.title }}",
-    "description": "{{ page.description | default: page.excerpt | strip_html | truncate: 160 }}",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ meta_description | jsonify }},
     "author": {
       "@type": "Person",
-      "name": "{{ site.author }}"
+      "name": {{ site.author | jsonify }}
     },
     "datePublished": "{{ page.date | date_to_xmlschema }}",
     "url": "{{ page.url | absolute_url }}",
+    "image": "{{ "/assets/images/og-image.png" | absolute_url }}",
     "publisher": {
       "@type": "Person",
-      "name": "{{ site.author }}",
-      "url": "{{ site.url }}"
+      "name": {{ site.author | jsonify }},
+      "url": {{ site.url | jsonify }}
     }
   }
   </script>
@@ -91,11 +126,12 @@
   <link rel="icon" type="image/svg+xml" href="{{ "/assets/images/favicon.svg" | relative_url }}">
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | relative_url }}">
-  <meta name="theme-color" content="#f6f2e9">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"></noscript>
 </head>
 <body id="top">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -106,30 +142,41 @@
         <span class="brand-mark" aria-hidden="true">BA</span>
         <span class="brand-text">
           <span class="brand-name">{{ site.author }}</span>
-          <span class="brand-tag">Odoo migration specialist</span>
+          <span class="brand-tag">Odoo field notes</span>
         </span>
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <ul class="nav-menu">
-          <li><a href="{{ "/#services" | relative_url }}">Services</a></li>
-          <li><a href="{{ "/#process" | relative_url }}">Process</a></li>
+          <li><a href="{{ "/#start-here" | relative_url }}" {% if page.url == "/" %}class="active" aria-current="page"{% endif %}>Start here</a></li>
+          <li><a href="{{ "/blog/" | relative_url }}" {% if page.url contains "/blog/" or page.layout == "post" %}class="active" aria-current="page"{% endif %}>Learn</a></li>
           <li><a href="{{ "/projects/" | relative_url }}" {% if page.url == "/projects/" %}class="active" aria-current="page"{% endif %}>Work</a></li>
-          <li><a href="{{ "/blog/" | relative_url }}" {% if page.url contains "/blog/" or page.layout == "post" %}class="active" aria-current="page"{% endif %}>Writing</a></li>
           <li><a href="{{ "/about/" | relative_url }}" {% if page.url == "/about/" %}class="active" aria-current="page"{% endif %}>About</a></li>
+          <li><a href="{{ "/contact/" | relative_url }}" {% if page.url == "/contact/" %}class="active" aria-current="page"{% endif %}>Contact</a></li>
         </ul>
-        <a href="{{ "/contact/" | relative_url }}" class="btn btn-primary btn-sm nav-cta">Book an assessment</a>
+        <div class="nav-actions">
+          <a href="{{ "/contact/" | relative_url }}" class="btn btn-primary btn-sm nav-cta">Work with me</a>
+        </div>
       </nav>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
+      <div class="header-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
     </div>
   </header>
-
-  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
 
   <main class="main-content" id="main-content">
     {{ content }}
@@ -143,45 +190,44 @@
             <span class="brand-mark" aria-hidden="true">BA</span>
             <span class="brand-text">
               <span class="brand-name">{{ site.author }}</span>
-              <span class="brand-tag">Odoo migration specialist</span>
+              <span class="brand-tag">Odoo field notes</span>
             </span>
           </a>
           <p class="footer-blurb">
-            Version upgrades, custom module porting, data migration and PostgreSQL
-            performance for Odoo systems — 13 through 18, Community and Enterprise.
+            Practical notes on Odoo migrations, custom APIs, PostgreSQL and OWL —
+            written from client projects, and free to read.
           </p>
           <p class="footer-avail"><span class="dot" aria-hidden="true"></span>Available for migration work</p>
         </div>
 
         <div class="footer-cols">
-          <nav class="footer-col" aria-label="Explore">
-            <h3>Explore</h3>
+          <nav class="footer-col" aria-label="Learn">
+            <h3>Learn</h3>
             <ul>
-              <li><a href="{{ "/#services" | relative_url }}">Services</a></li>
-              <li><a href="{{ "/#process" | relative_url }}">Process</a></li>
-              <li><a href="{{ "/projects/" | relative_url }}">Work</a></li>
-              <li><a href="{{ "/blog/" | relative_url }}">Writing</a></li>
-              <li><a href="{{ "/about/" | relative_url }}">About</a></li>
+              <li><a href="{{ "/#start-here" | relative_url }}">Start here</a></li>
+              <li><a href="{{ "/blog/" | relative_url }}">All field notes</a></li>
+              <li><a href="{{ "/feed.xml" | relative_url }}">RSS feed</a></li>
+              <li><a href="{{ "/#topics" | relative_url }}">Topics</a></li>
             </ul>
           </nav>
 
           <div class="footer-col">
-            <h3>Migration</h3>
+            <h3>Work</h3>
             <ul>
-              <li><a href="{{ "/#services" | relative_url }}">Version upgrades</a></li>
-              <li><a href="{{ "/#services" | relative_url }}">Module porting</a></li>
-              <li><a href="{{ "/#services" | relative_url }}">Data verification</a></li>
-              <li><a href="{{ "/#services" | relative_url }}">PostgreSQL tuning</a></li>
+              <li><a href="{{ "/#services" | relative_url }}">Migration services</a></li>
+              <li><a href="{{ "/projects/" | relative_url }}">Case studies</a></li>
+              <li><a href="{{ "/about/" | relative_url }}">About</a></li>
+              <li><a href="{{ "/contact/" | relative_url }}">Book an assessment</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <h3>Contact</h3>
+            <h3>Elsewhere</h3>
             <ul>
               <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-              <li><a href="{{ site.upwork }}" target="_blank" rel="noopener noreferrer">Upwork</a></li>
-              <li><a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               <li><a href="{{ site.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="{{ site.upwork }}" target="_blank" rel="noopener noreferrer">Upwork</a></li>
             </ul>
           </div>
         </div>
@@ -189,7 +235,7 @@
 
       <div class="footer-bottom">
         <p>© {{ "now" | date: "%Y" }} {{ site.author }}</p>
-        <p>Odoo 13 → 18 · Community &amp; Enterprise</p>
+        <p>Odoo 13 → 18 · Notes from the field</p>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>

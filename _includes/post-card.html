@@ -1,0 +1,30 @@
+{% assign post = include.post %}
+{% assign category = post.categories[1] | default: post.categories[0] %}
+{% assign tone = "violet" %}
+{% case category %}
+  {% when "Migration" %}{% assign tone = "coral" %}
+  {% when "API" %}{% assign tone = "violet" %}
+  {% when "PostgreSQL" %}{% assign tone = "teal" %}
+  {% when "OWL" %}{% assign tone = "amber" %}
+  {% when "JavaScript" %}{% assign tone = "amber" %}
+{% endcase %}
+{% assign words = post.content | strip_html | number_of_words %}
+{% assign minutes = words | plus: 199 | divided_by: 200 %}
+{% if post.reading_time %}{% assign minutes = post.reading_time %}{% endif %}
+{% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
+{% capture card_search %}{{ post.title }} {{ post.categories | join: " " }} {{ post.tags | join: " " }} {{ post.excerpt | strip_html }}{% endcapture %}
+<a class="post-card post-card--{{ tone }}" href="{{ post.url | relative_url }}" data-categories="{{ post.categories | join: '|' | downcase | escape }}" data-search="{{ card_search | downcase | escape }}">
+  <div class="post-card-top">
+    <span class="topic-tag">{{ category | default: "Notes" }}</span>
+    <time class="post-card-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+  </div>
+  <h3>{{ post.title }}</h3>
+  <p>{{ post.excerpt | strip_html | truncatewords: 26 }}</p>
+  <div class="post-card-foot">
+    <span class="post-card-meta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      {{ minutes }} min read
+    </span>
+    <span class="post-card-arrow" aria-hidden="true">→</span>
+  </div>
+</a>
