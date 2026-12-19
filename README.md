@@ -4,7 +4,7 @@ A learning-led Jekyll site about building and running Odoo: field notes on datab
 
 ## Overview
 
-- **Home**: a colourful learning-first landing page with a reading path, four topic trails, recent notes, migration services, FAQ and an RSS call to action
+- **Home**: a plain, flat learning-first landing page with a reading path, four topic trails, recent notes, migration services, FAQ and an RSS call to action
 - **Learn** (`/blog/`): a searchable library with topic filters, a featured note and a card grid
 - **Articles**: a long-form reading layout with a generated table of contents, reading progress, copy-code buttons, author card, previous/next navigation and related notes
 - **Pages**: About, Projects (case studies), Contact, 404
@@ -13,10 +13,10 @@ A learning-led Jekyll site about building and running Odoo: field notes on datab
 
 ## Design
 
-- **Palette**: warm paper `#fbf7ef`, deep ink `#17132b`, violet `#5643d6`, coral `#e85a3d`, teal `#0e8f80` and highlighter yellow `#ffe27a`
+- **Palette**: white and light grey (`#ffffff` / `#f5f6f7`), dark slate ink (`#2c3e50`), flat blue (`#2a7ab0`) and small accents of coral, teal and amber
+- **2013-style restraint**: thin 1px borders, solid flat buttons, 3–4px radii, no gradients, no shadows, no floating decorative cards, and plain left-aligned sections
 - **Dark mode**: every colour is a CSS custom property; the toggle remembers the choice in `localStorage` and respects the system preference by default
-- **Typography**: Fraunces for display, DM Sans for body, JetBrains Mono for labels and code
-- **Shape**: soft cards, pill tags, gradient accents and numbered learning paths rather than the old hairline editorial grid
+- **Typography**: Open Sans throughout, Source Code Pro for code, with Monokai-inspired syntax highlighting
 - **Accessibility**: skip link, focus-visible rings, semantic landmarks, reduced-motion support, accessible theme toggle and mobile menu
 
 ## Stack
@@ -43,7 +43,7 @@ A learning-led Jekyll site about building and running Odoo: field notes on datab
 │   ├── _base.scss         # reset, typography, buttons, shared primitives
 │   ├── _layout.scss       # header, navigation, footer
 │   ├── _components.scss   # hero, learning path, cards, library, article, prose
-│   └── _syntax.scss       # deep-ink Rouge theme
+│   └── _syntax.scss       # Monokai-inspired Rouge theme
 ├── _posts/                # published notes (YYYY-MM-DD-title.md)
 ├── _drafts/               # unpublished drafts
 ├── bin/new-post           # one-command post generator
@@ -92,17 +92,19 @@ Reading time and excerpts are computed from the post body. Don't add
 
 | Token | Light | Dark |
 |---|---|---|
-| `--bg` | `#fbf7ef` | `#12101e` |
-| `--surface` | `#fffdf9` | `#1b182c` |
-| `--ink` | `#17132b` | `#f8f4ec` |
-| `--text` | `#3f3954` | `#d8d2e6` |
-| `--primary` | `#5643d6` | `#ab9bff` |
-| `--coral` | `#e85a3d` | `#ff8a6d` |
-| `--teal` | `#0e8f80` | `#5eead4` |
-| `--highlight` | `#ffe27a` | `#6b4b00` |
-| Display font | Fraunces | |
-| Body font | DM Sans | |
-| Mono font | JetBrains Mono | |
+| `--bg` | `#ffffff` | `#1f1f1f` |
+| `--bg-soft` | `#f5f6f7` | `#262626` |
+| `--surface` | `#ffffff` | `#252525` |
+| `--ink` | `#2c3e50` | `#eaeaea` |
+| `--text` | `#444444` | `#cccccc` |
+| `--primary` | `#2a7ab0` | `#6cb6e8` |
+| `--btn-bg` | `#2a7ab0` | `#2a7ab0` |
+| `--coral` | `#c0611b` | `#e59a64` |
+| `--teal` | `#168f7c` | `#5fd0bd` |
+| `--amber` | `#a86a10` | `#e9b65a` |
+| Display font | Open Sans | |
+| Body font | Open Sans | |
+| Mono font | Source Code Pro | |
 
 ## Run locally
 

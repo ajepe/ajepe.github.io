@@ -26,7 +26,7 @@ layout: default
 <section class="library-hero">
   <div class="container">
     <p class="eyebrow">Learning library</p>
-    <h1 class="page-title">Field notes for people who <span class="marker">build with Odoo.</span></h1>
+    <h1 class="page-title">Field notes for people who <em>build with Odoo.</em></h1>
     <p class="page-subtitle">
       Practical guides on migrations, custom APIs, PostgreSQL and OWL — written from
       client projects, not conference slides. Read a note, ship a fix, understand why it works.
@@ -41,7 +41,7 @@ layout: default
 
 <div class="container library-body">
   <div class="library-start">
-    <span class="library-start-icon" aria-hidden="true">✦</span>
+    <span class="library-start-icon" aria-hidden="true">i</span>
     <p class="library-start-copy"><strong>New here?</strong> Start with the reading path — {{ site.posts | size }} notes from migration to OWL.</p>
     <a class="text-link" href="{{ "/#start-here" | relative_url }}">Start here <span class="arrow" aria-hidden="true">→</span></a>
   </div>
@@ -82,15 +82,7 @@ layout: default
           <span>{{ featured.date | date: "%b %-d, %Y" }}</span>
           <span>{{ featured_minutes }} min read</span>
         </div>
-        <span class="btn btn-light">Read the note <span class="btn-arrow" aria-hidden="true">→</span></span>
-      </div>
-      <div class="featured-art" aria-hidden="true">
-        <div class="featured-art-card">
-          <span class="mono-label">Field note</span>
-          <strong>{{ featured_minutes }}</strong>
-          <span>minute read</span>
-          <i></i><i></i><i></i>
-        </div>
+        <span class="btn btn-primary btn-sm">Read the note <span class="btn-arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
   </div>

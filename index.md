@@ -5,14 +5,10 @@ description: "Practical Odoo engineering notes from Babatope Ajepe: database mig
 ---
 
 <div class="hero">
-  <div class="hero-orb hero-orb--violet" aria-hidden="true"></div>
-  <div class="hero-orb hero-orb--coral" aria-hidden="true"></div>
-  <div class="hero-grid-pattern" aria-hidden="true"></div>
-
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Odoo engineering · field notes</p>
-      <h1 class="hero-title">Learn Odoo from the <span class="marker">database up.</span></h1>
+      <h1 class="hero-title">Learn Odoo from the <em>database up.</em></h1>
       <p class="hero-lead">
         Practical guides on migrations, custom APIs, PostgreSQL and OWL — written
         from real client projects. Read a note, ship a fix, understand why it works.
@@ -65,14 +61,6 @@ description: "Practical Odoo engineering notes from Babatope Ajepe: database mig
           <a href="{{ "/blog/" | relative_url }}">All notes →</a>
         </div>
       </div>
-
-      <div class="hero-note">
-        <span class="hero-note-pin" aria-hidden="true"></span>
-        <strong>From the field</strong>
-        <p>No fluff — real commands from real projects.</p>
-      </div>
-      <span class="hero-chip hero-chip--1">Odoo 17</span>
-      <span class="hero-chip hero-chip--2">PostgreSQL</span>
     </aside>
   </div>
 </div>
@@ -150,7 +138,7 @@ description: "Practical Odoo engineering notes from Babatope Ajepe: database mig
         frontend that sits on top. Read in order, or jump straight to what's broken.
       </p>
       <div class="start-note">
-        <span class="start-note-icon" aria-hidden="true">✦</span>
+        <span class="start-note-icon" aria-hidden="true">i</span>
         <p><strong>New here?</strong> Read top to bottom for the full picture. Each note stands alone if you're in a hurry.</p>
       </div>
     </div>

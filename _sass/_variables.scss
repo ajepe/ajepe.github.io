@@ -1,141 +1,139 @@
 // =========================================================
 // Design tokens — Babatope Ajepe / Odoo field notes
-// Warm paper, deep ink, violet, coral, teal and highlighter.
+// Clean, flat, 2013-style: white space, thin borders, solid
+// blue accents, restrained colour and plain sans typography.
 // =========================================================
 
 :root {
   color-scheme: light;
 
   // Surfaces
-  --bg:            #fbf7ef;
-  --bg-soft:       #f5eee2;
-  --surface:       #fffdf9;
-  --surface-2:     #f9f3e9;
-  --surface-3:     #f1e9db;
+  --bg:            #ffffff;
+  --bg-soft:       #f5f6f7;
+  --surface:       #ffffff;
+  --surface-2:     #f7f8f9;
+  --surface-3:     #eef0f2;
 
   // Text
-  --ink:           #17132b;
-  --ink-soft:      #2a2440;
-  --text:          #3f3954;
-  --muted:         #6f6983;
-  --muted-strong:  #56506b;
+  --ink:           #2c3e50;
+  --ink-soft:      #34495e;
+  --text:          #444444;
+  --muted:         #777777;
+  --muted-strong:  #555555;
 
   // Lines
-  --line:          #e9e0d1;
-  --line-strong:   #d8ccb8;
+  --line:          #dddddd;
+  --line-strong:   #cccccc;
 
-  // Primary — violet ink
-  --primary:       #5643d6;
-  --primary-deep:  #402fbb;
-  --primary-dark:  #2e218c;
-  --primary-soft:  #ede9ff;
-  --primary-border:#d8d0ff;
+  // Blue accent
+  --primary:       #2a7ab0;
+  --primary-deep:  #21618c;
+  --primary-dark:  #1c4f73;
+  --primary-soft:  #edf5fb;
+  --primary-border:#c9dfef;
 
-  // Coral — migration / warm accent
-  --coral:         #e85a3d;
-  --coral-deep:    #c74429;
-  --coral-soft:    #ffe8e0;
-  --coral-border:  #ffcdbf;
+  // Flat button colours (kept dark enough for white text in both themes)
+  --btn-bg:        #2a7ab0;
+  --btn-bg-hover:  #21618c;
+  --btn-border:    #21618c;
+  --on-primary:    #ffffff;
 
-  // Teal — performance / calm accent
-  --teal:          #0e8f80;
-  --teal-deep:     #0a6f63;
-  --teal-soft:     #dcf5ef;
-  --teal-border:   #b8e9df;
+  // Secondary colour accents for small labels and icons
+  --coral:         #c0611b;
+  --coral-deep:    #9c4c12;
+  --coral-soft:    #fdf1e6;
+  --coral-border:  #f0d0af;
 
-  // Amber — frontend / highlight
-  --amber:         #b3760a;
-  --amber-bright:  #f5b82e;
-  --amber-soft:    #fff2cf;
-  --amber-border:  #f7dfa2;
-  --highlight:     #ffe27a;
-  --accent-text:   #ffe27a;
-  --note-bg:       #ffe27a;
+  --teal:          #168f7c;
+  --teal-deep:     #107264;
+  --teal-soft:     #e8f6f3;
+  --teal-border:   #bce3db;
+
+  --amber:         #a86a10;
+  --amber-deep:    #86520b;
+  --amber-soft:    #fdf5e3;
+  --amber-border:  #efd9a8;
 
   // Special surfaces
-  --header-bg:     rgba(251, 247, 239, 0.84);
-  --footer-bg:     #141026;
-  --footer-text:   #d9d3ea;
-  --code-bg:       #171329;
-  --code-bg-2:     #1e1935;
-  --code-text:     #e9e4f5;
+  --header-bg:     #ffffff;
+  --footer-bg:     #2c3e50;
+  --footer-text:   #bdc3c7;
+  --consult-bg:    #34495e;
+  --cta-bg:        #2a7ab0;
+  --input-bg:      #ffffff;
+  --input-border:  #cccccc;
 
-  // Shadows
-  --shadow-xs:     0 1px 2px rgba(23, 19, 43, 0.06);
-  --shadow-sm:     0 8px 24px -14px rgba(23, 19, 43, 0.24);
-  --shadow-md:     0 20px 45px -28px rgba(23, 19, 43, 0.32);
-  --shadow-lg:     0 36px 80px -40px rgba(23, 19, 43, 0.38);
-  --shadow-glow:   0 24px 60px -28px rgba(86, 67, 214, 0.5);
-
-  // Brand gradient
-  --gradient:        linear-gradient(120deg, #5643d6 0%, #8b5cf6 52%, #e85a3d 118%);
-  --gradient-button: linear-gradient(120deg, #4f3cc9 0%, #6d45d9 55%, #c9472d 120%);
-  --gradient-soft:   linear-gradient(135deg, #f0ecff 0%, #fff4ee 100%);
+  // Code — Monokai-ish, as code blocks tended to be in 2013
+  --code-bg:       #272822;
+  --code-text:     #f8f8f2;
+  --code-inline-bg:#f9f2f4;
+  --code-inline-color:#c7254e;
+  --code-inline-border:#f0dde3;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg:            #12101e;
-  --bg-soft:       #181528;
-  --surface:       #1b182c;
-  --surface-2:     #211d35;
-  --surface-3:     #272242;
+  --bg:            #1f1f1f;
+  --bg-soft:       #262626;
+  --surface:       #252525;
+  --surface-2:     #2b2b2b;
+  --surface-3:     #333333;
 
-  --ink:           #f8f4ec;
-  --ink-soft:      #ece7f7;
-  --text:          #d8d2e6;
-  --muted:         #a19bb8;
-  --muted-strong:  #bcb6cf;
+  --ink:           #eaeaea;
+  --ink-soft:      #dddddd;
+  --text:          #cccccc;
+  --muted:         #999999;
+  --muted-strong:  #b5b5b5;
 
-  --line:          #2e2947;
-  --line-strong:   #413a5e;
+  --line:          #3a3a3a;
+  --line-strong:   #4a4a4a;
 
-  --primary:       #ab9bff;
-  --primary-deep:  #c9beff;
-  --primary-dark:  #ded7ff;
-  --primary-soft:  #272148;
-  --primary-border:#3d3567;
+  --primary:       #6cb6e8;
+  --primary-deep:  #8fc9ef;
+  --primary-dark:  #b7ddf5;
+  --primary-soft:  #1d2d38;
+  --primary-border:#2e4d63;
 
-  --coral:         #ff8a6d;
-  --coral-deep:    #ffb09b;
-  --coral-soft:    #3a201c;
-  --coral-border:  #5a2d26;
+  --btn-bg:        #2a7ab0;
+  --btn-bg-hover:  #3498db;
+  --btn-border:    #21618c;
+  --on-primary:    #ffffff;
 
-  --teal:          #5eead4;
-  --teal-deep:     #8bf2e2;
-  --teal-soft:     #11322e;
-  --teal-border:   #1d4b44;
+  --coral:         #e59a64;
+  --coral-deep:    #f0b182;
+  --coral-soft:    #35271c;
+  --coral-border:  #4d3827;
 
-  --amber:         #ffcf70;
-  --amber-bright:  #ffd166;
-  --amber-soft:    #3b2e15;
-  --amber-border:  #58441c;
-  --highlight:     #6b4b00;
-  --accent-text:   #ffd166;
-  --note-bg:       #f5c84c;
+  --teal:          #5fd0bd;
+  --teal-deep:     #82ddcd;
+  --teal-soft:     #17332e;
+  --teal-border:   #254d46;
 
-  --header-bg:     rgba(18, 16, 30, 0.84);
-  --footer-bg:     #0c0a16;
-  --footer-text:   #c8c1dc;
-  --code-bg:       #0e0c18;
-  --code-bg-2:     #171329;
+  --amber:         #e9b65a;
+  --amber-deep:    #f0c779;
+  --amber-soft:    #342c1b;
+  --amber-border:  #4e4228;
 
-  --shadow-xs:     0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-sm:     0 10px 26px -16px rgba(0, 0, 0, 0.6);
-  --shadow-md:     0 24px 50px -30px rgba(0, 0, 0, 0.7);
-  --shadow-lg:     0 40px 90px -45px rgba(0, 0, 0, 0.8);
-  --shadow-glow:   0 24px 60px -28px rgba(171, 155, 255, 0.28);
+  --header-bg:     #202020;
+  --footer-bg:     #171717;
+  --footer-text:   #b5b5b5;
+  --consult-bg:    #2b3036;
+  --cta-bg:        #245f88;
+  --input-bg:      #2a2a2a;
+  --input-border:  #4a4a4a;
 
-  --gradient:        linear-gradient(120deg, #7c68f0 0%, #a98bff 52%, #ff8a6d 118%);
-  --gradient-button: linear-gradient(120deg, #5f4bdb 0%, #7a55e8 55%, #d45a3d 120%);
-  --gradient-soft:   linear-gradient(135deg, #251f45 0%, #2f1f25 100%);
+  --code-bg:       #272822;
+  --code-text:     #f8f8f2;
+  --code-inline-bg:#332528;
+  --code-inline-color:#f19999;
+  --code-inline-border:#4a3338;
 }
 
-// Type
-$font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-$font-sans:    'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-$font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+// Type — one clean sans family, monospace only for code
+$font-display: 'Open Sans', Arial, Helvetica, sans-serif;
+$font-sans:    'Open Sans', Arial, Helvetica, sans-serif;
+$font-mono:    'Source Code Pro', Consolas, Monaco, 'Courier New', monospace;
 
 // Spacing
 $spacing-xs:   0.25rem;
@@ -147,21 +145,21 @@ $spacing-2xl:  3rem;
 $spacing-3xl:  4.5rem;
 $spacing-4xl:  7rem;
 
-// Radius
-$radius-xs:    6px;
-$radius-sm:    10px;
-$radius-md:    14px;
-$radius-lg:    20px;
-$radius-xl:    28px;
-$radius-2xl:   36px;
+// Radius — small and modest
+$radius-xs:    3px;
+$radius-sm:    4px;
+$radius-md:    4px;
+$radius-lg:    4px;
+$radius-xl:    4px;
+$radius-2xl:   6px;
 $radius-pill:  999px;
 
-// Motion
-$ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
-$transition-fast: 150ms ease;
-$transition-base: 260ms $ease-out;
+// Motion — minimal
+$ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
+$transition-fast:  150ms ease;
+$transition-base:  150ms ease;
 
-// Layout
-$container:        1180px;
-$container-narrow: 760px;
-$header-height:    78px;
+// Layout — a modest 2013-era 1000px grid
+$container:        1000px;
+$container-narrow: 720px;
+$header-height:    64px;

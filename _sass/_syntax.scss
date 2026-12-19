@@ -1,4 +1,4 @@
-// Syntax highlighting — deep ink blocks with a bright, readable palette
+// Syntax highlighting — Monokai-inspired, readable on the classic dark block
 
 pre.highlight {
   background: var(--code-bg);
@@ -7,37 +7,37 @@ pre.highlight {
 .highlight {
   background: transparent;
   font-family: $font-mono;
-  border-radius: $radius-md;
+  border-radius: $radius-sm;
 
-  .c, .cm, .c1, .cs { color: #8f88a8; font-style: italic } // Comment
-  .cp { color: #ff9e8a } // Comment.Preproc
-  .err { color: #ff8a8a; background-color: transparent } // Error
-  .k, .kd, .kn, .kr, .kt { color: #c9b3ff } // Keyword
-  .o, .ow { color: #c3bcd8 } // Operator
-  .kc { color: #ffc98b } // Keyword.Constant
-  .gd { color: #ff8a8a } // Generic.Deleted
+  .c, .cm, .c1, .cs { color: #75715e; font-style: italic } // Comment
+  .cp { color: #f92672 } // Comment.Preproc
+  .err { color: #f8f8f0; background-color: transparent } // Error
+  .k, .kd, .kn, .kr, .kt { color: #f92672 } // Keyword
+  .o, .ow { color: #f8f8f2 } // Operator
+  .kc { color: #ae81ff } // Keyword.Constant
+  .gd { color: #f92672 } // Generic.Deleted
   .ge { font-style: italic } // Generic.Emph
-  .gr { color: #ff8a8a } // Generic.Error
-  .gh { color: #c9b3ff; font-weight: 700 } // Generic.Heading
-  .gi { color: #8ee3c8 } // Generic.Inserted
-  .go { color: #9d96b3 } // Generic.Output
-  .gp { color: #9d96b3; font-weight: 700 } // Generic.Prompt
+  .gr { color: #f92672 } // Generic.Error
+  .gh { color: #f8f8f2; font-weight: 700 } // Generic.Heading
+  .gi { color: #a6e22e } // Generic.Inserted
+  .go { color: #75715e } // Generic.Output
+  .gp { color: #75715e; font-weight: 700 } // Generic.Prompt
   .gs { font-weight: 700 } // Generic.Strong
-  .gu { color: #c9b3ff; font-weight: 700 } // Generic.Subheading
-  .gt { color: #ff8a8a } // Generic.Traceback
-  .m, .mf, .mh, .mi, .mo, .il { color: #ffc98b } // Numbers
-  .s, .sb, .sc, .sd, .s2, .se, .sh, .sr, .s1 { color: #8ee3c8 } // Strings
-  .si, .ss { color: #8ee3c8 } // String interpolation / symbol
-  .sx { color: #8ee3c8 }
-  .na { color: #ffc98b } // Name.Attribute
-  .nb, .bp { color: #d8b4ff } // Name.Builtin
-  .nc, .nn { color: #ffd79e } // Name.Class
-  .no, .ni, .ne { color: #ffc98b } // Constants
-  .nf { color: #9cc4ff } // Name.Function
-  .nt { color: #8ee3c8 } // Name.Tag
-  .nv, .vc, .vg, .vi { color: #f0ecfa } // Variables
-  .w { color: #6f6885 }
-  .lineno, .gl { color: #6f6885 }
+  .gu { color: #75715e; font-weight: 700 } // Generic.Subheading
+  .gt { color: #f92672 } // Generic.Traceback
+  .m, .mf, .mh, .mi, .mo, .il { color: #ae81ff } // Numbers
+  .s, .sb, .sc, .sd, .s2, .se, .sh, .sr, .s1 { color: #e6db74 } // Strings
+  .si, .ss { color: #e6db74 } // String interpolation / symbol
+  .sx { color: #e6db74 }
+  .na { color: #a6e22e } // Name.Attribute
+  .nb, .bp { color: #f8f8f2 } // Name.Builtin
+  .nc, .nn { color: #66d9ef } // Name.Class
+  .no, .ni, .ne { color: #ae81ff } // Constants
+  .nf { color: #a6e22e } // Name.Function
+  .nt { color: #f92672 } // Name.Tag
+  .nv, .vc, .vg, .vi { color: #f8f8f2 } // Variables
+  .w { color: #75715e }
+  .lineno, .gl { color: #75715e }
 }
 
 pre .highlight { background: transparent; }
