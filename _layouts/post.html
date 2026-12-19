@@ -10,21 +10,11 @@ layout: default
 {% assign deck = page.description | default: page.excerpt | strip_html %}
 
 <article class="post">
-  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
-
   <header class="post-header">
     <div class="container">
-      <nav class="post-breadcrumb" aria-label="Breadcrumb">
-        <a href="{{ "/blog/" | relative_url }}">Learn</a>
-        <span class="sep" aria-hidden="true">/</span>
-        <span>{{ primary_category | default: "Notes" }}</span>
-      </nav>
-
-      <div class="post-tags">
-        {% for category in page.categories %}
-        <span class="pill{% if category == primary_category %} pill-accent{% endif %}">{{ category }}</span>
-        {% endfor %}
-      </div>
+      <p class="post-breadcrumb">
+        <a href="{{ "/blog/" | relative_url }}">← All notes</a>
+      </p>
 
       <h1 class="post-title">{{ page.title }}</h1>
 
@@ -32,20 +22,11 @@ layout: default
       <p class="post-deck">{{ deck | truncatewords: 50 }}</p>
       {% endif %}
 
-      <div class="post-meta">
-        <span class="author-chip">
-          <span class="brand-mark" aria-hidden="true">BA</span>
-          {{ site.author }}
-        </span>
-        <span class="meta-dot" aria-hidden="true"></span>
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-        <span class="meta-dot" aria-hidden="true"></span>
-        <span>{{ minutes }} min read</span>
-        <button class="share-btn" type="button" data-share aria-label="Copy link to this article">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg>
-          <span data-share-label>Copy link</span>
-        </button>
-      </div>
+      <p class="post-meta">
+        Posted by <a href="{{ "/about/" | relative_url }}">{{ site.author }}</a>
+        on <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span class="meta-sep" aria-hidden="true">·</span> {{ minutes }} min read
+      </p>
     </div>
   </header>
 
@@ -55,11 +36,26 @@ layout: default
         {{ content }}
       </div>
 
+      <footer class="post-entry-footer">
+        {% if page.categories %}
+        <p class="post-filed"><span>Filed under:</span> {{ page.categories | join: ", " }}</p>
+        {% endif %}
+        {% if page.tags %}
+        <p class="post-labels"><span>Labels:</span> {{ page.tags | join: ", " }}</p>
+        {% endif %}
+        <p class="post-share">
+          <span>Share:</span>
+          <button class="share-btn" type="button" data-share aria-label="Copy link to this article">
+            <span data-share-label>Copy link</span>
+          </button>
+        </p>
+      </footer>
+
       <div class="author-card">
         <span class="brand-mark" aria-hidden="true">BA</span>
         <div>
-          <h3>{{ site.author }}</h3>
-          <p>Odoo engineer and migration specialist. I write down what actually works on client projects — then get back to the database.</p>
+          <h3>About the author</h3>
+          <p><strong>{{ site.author }}</strong> — Odoo engineer and migration specialist. I write down what actually works on client projects, then get back to the database.</p>
           <div class="author-links">
             <a href="{{ "/about/" | relative_url }}">About</a>
             <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -73,65 +69,52 @@ layout: default
       <nav class="post-pagination" aria-label="More field notes">
         {% if page.previous %}
         <a class="post-nav-card" href="{{ page.previous.url | relative_url }}">
-          <span class="post-nav-label">← Previous note</span>
+          <span class="post-nav-label">← Previous post</span>
           <strong>{{ page.previous.title }}</strong>
         </a>
         {% endif %}
         {% if page.next %}
         <a class="post-nav-card post-nav-card--next" href="{{ page.next.url | relative_url }}">
-          <span class="post-nav-label">Next note →</span>
+          <span class="post-nav-label">Next post →</span>
           <strong>{{ page.next.title }}</strong>
         </a>
         {% endif %}
       </nav>
       {% endif %}
-    </div>
 
-    <aside class="post-aside">
-      <div class="toc-card" id="tocCard">
-        <span class="mono-label">On this page</span>
-        <nav class="toc-list" id="tocList" aria-label="Table of contents"></nav>
-      </div>
-
-      <div class="aside-cta">
-        <span class="mono-label">Need this done?</span>
-        <h3>I migrate Odoo databases for a living.</h3>
-        <p>Version upgrades, module porting and performance work — rehearsed on staging before anything touches production.</p>
+      <aside class="post-cta">
+        <strong>Need help with an Odoo migration?</strong>
+        <p>Version upgrades, custom module porting and PostgreSQL tuning — rehearsed on staging before anything touches production.</p>
         <a class="text-link" href="{{ "/contact/" | relative_url }}">Book an assessment <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </aside>
-  </div>
+      </aside>
 
-  {% assign related_posts = "" | split: "" %}
-  {% for post in site.posts %}
-    {% if post.url != page.url and post.categories contains primary_category %}
-      {% assign related_posts = related_posts | push: post %}
-    {% endif %}
-  {% endfor %}
-  {% for post in site.posts %}
-    {% if related_posts.size < 3 and post.url != page.url %}
-      {% unless post.categories contains primary_category %}
-        {% assign related_posts = related_posts | push: post %}
-      {% endunless %}
-    {% endif %}
-  {% endfor %}
+      {% assign related_posts = "" | split: "" %}
+      {% for post in site.posts %}
+        {% if post.url != page.url and post.categories contains primary_category %}
+          {% assign related_posts = related_posts | push: post %}
+        {% endif %}
+      {% endfor %}
+      {% for post in site.posts %}
+        {% if related_posts.size < 3 and post.url != page.url %}
+          {% unless post.categories contains primary_category %}
+            {% assign related_posts = related_posts | push: post %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
 
-  {% if related_posts.size > 0 %}
-  <section class="related-section">
-    <div class="container">
-      <div class="section-head section-head--row">
-        <div class="section-head">
-          <p class="eyebrow">Keep reading</p>
-          <h2 class="display">More from <em>the notebook.</em></h2>
-        </div>
-        <a class="text-link" href="{{ "/blog/" | relative_url }}">All notes <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <div class="post-grid">
-        {% for post in related_posts limit:3 %}
-          {% include post-card.html post=post %}
-        {% endfor %}
-      </div>
+      {% if related_posts.size > 0 %}
+      <section class="post-related">
+        <h2>You might also like</h2>
+        <ul>
+          {% for post in related_posts limit:3 %}
+          <li>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <span>{{ post.date | date: "%b %-d, %Y" }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
     </div>
-  </section>
-  {% endif %}
+  </div>
 </article>

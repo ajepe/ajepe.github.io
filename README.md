@@ -6,7 +6,7 @@ A learning-led Jekyll site about building and running Odoo: field notes on datab
 
 - **Home**: a plain, flat learning-first landing page with a reading path, four topic trails, recent notes, migration services, FAQ and an RSS call to action
 - **Learn** (`/blog/`): a searchable library with topic filters, a featured note and a card grid
-- **Articles**: a long-form reading layout with a generated table of contents, reading progress, copy-code buttons, author card, previous/next navigation and related notes
+- **Articles**: a classic personal-blog layout — single centred column, Georgia serif body, “Posted by” byline, Filed under / Labels / Share footer, author box, plain previous/next links and a “You might also like” list
 - **Pages**: About, Projects (case studies), Contact, 404
 - **Posting**: one command creates a post; reading time, excerpts, filters, related notes, RSS and sitemap update automatically
 - **SEO**: Open Graph/Twitter cards, JSON-LD (Person, WebSite, Service, BlogPosting, FAQPage), sitemap, RSS and robots
@@ -16,7 +16,8 @@ A learning-led Jekyll site about building and running Odoo: field notes on datab
 - **Palette**: white and light grey (`#ffffff` / `#f5f6f7`), dark slate ink (`#2c3e50`), flat blue (`#2a7ab0`) and small accents of coral, teal and amber
 - **2013-style restraint**: thin 1px borders, solid flat buttons, 3–4px radii, no gradients, no shadows, no floating decorative cards, and plain left-aligned sections
 - **Dark mode**: every colour is a CSS custom property; the toggle remembers the choice in `localStorage` and respects the system preference by default
-- **Typography**: Open Sans throughout, Source Code Pro for code, with Monokai-inspired syntax highlighting
+- **Typography**: Open Sans for the site, Georgia serif for blog-post reading, Source Code Pro for code, with Monokai-inspired syntax highlighting
+- **Blog post details**: centred title and byline, plain labels, no table of contents or reading-progress bar, text-only prev/next links
 - **Accessibility**: skip link, focus-visible rings, semantic landmarks, reduced-motion support, accessible theme toggle and mobile menu
 
 ## Stack
@@ -34,7 +35,7 @@ A learning-led Jekyll site about building and running Odoo: field notes on datab
 ├── _layouts/
 │   ├── default.html       # head, theme boot, header, footer, JSON-LD
 │   ├── blog.html          # searchable learning library
-│   ├── post.html          # article, TOC, progress, related, pagination
+│   ├── post.html          # classic blog article, labels, author, prev/next, related
 │   ├── simple-page.html   # About / Contact / Projects shell + aside
 │   ├── page.html          # generic page shell
 │   └── project.html       # case-study layout
@@ -49,7 +50,7 @@ A learning-led Jekyll site about building and running Odoo: field notes on datab
 ├── bin/new-post           # one-command post generator
 ├── assets/
 │   ├── css/main.scss
-│   ├── js/main.js         # nav, theme, search/filter, TOC, progress, copy
+│   ├── js/main.js         # nav, theme, search/filter, copy link/code
 │   └── images/
 ├── POSTING.md             # authoring guide
 ├── QUICK_START.md         # local setup
@@ -139,7 +140,7 @@ Push to `main` — GitHub Pages builds automatically. The custom domain is pinne
 - Header, nav and footer: `_layouts/default.html` + `_sass/_layout.scss`
 - Homepage sections: `index.md`
 - Library and article layouts: `_layouts/blog.html` / `_layouts/post.html`
-- Search, filters, TOC, reading progress, theme toggle: `assets/js/main.js`
+- Search, filters and theme toggle: `assets/js/main.js`
 - OG image: replace `assets/images/og-image.png` (1200×630) if branding changes
 - Favicon: `assets/images/favicon.svg`
 
@@ -149,7 +150,7 @@ Push to `main` — GitHub Pages builds automatically. The custom domain is pinne
 - Post URLs use Jekyll's default date permalink. Don't change the permalink scheme unless you're ready to break existing links.
 - Topic filters are generated from each post's second category (the learning track); the first category (`Odoo Dev`) is intentionally hidden.
 - `projects.md` is a static page of case studies, not a collection loop.
-- The reading table of contents is built by JavaScript from `h2`/`h3`; if JS is off, the article still reads fine.
+- Blog posts use Georgia serif in `.post-content.prose`; the rest of the site stays Open Sans. Posts have no TOC or reading-progress bar.
 
 ## Troubleshooting
 

@@ -130,9 +130,10 @@ html[data-theme="dark"] {
   --code-inline-border:#4a3338;
 }
 
-// Type — one clean sans family, monospace only for code
+// Type — clean sans for the site, classic serif for blog posts
 $font-display: 'Open Sans', Arial, Helvetica, sans-serif;
 $font-sans:    'Open Sans', Arial, Helvetica, sans-serif;
+$font-serif:   Georgia, 'Times New Roman', Times, serif;
 $font-mono:    'Source Code Pro', Consolas, Monaco, 'Courier New', monospace;
 
 // Spacing
